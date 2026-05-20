@@ -1,0 +1,528 @@
+/**
+ * Vectis ONE Consulting - Interactive Controller
+ * "Old Souls, New Tools" - Isle of Wight AI Consulting
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initScrollAnimations();
+  initNavbarScroll();
+  initHeroCanvas();
+  initAISandbox();
+  initSchedulerModal();
+  initSolentWidget();
+  initMobileMenu();
+});
+
+/* ==========================================================================
+   1. SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+function initScrollAnimations() {
+  const revealElements = document.querySelectorAll('.reveal');
+  
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+  };
+  
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+  
+  revealElements.forEach(el => {
+    revealObserver.observe(el);
+  });
+}
+
+/* ==========================================================================
+   2. NAVBAR SCROLL EFFECT
+   ========================================================================== */
+function initNavbarScroll() {
+  const header = document.getElementById('main-header');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+}
+
+/* ==========================================================================
+   3. INTERACTIVE HERO CANVAS (SOLENT WAVE & NEURAL TECH MESH)
+   ========================================================================== */
+function initHeroCanvas() {
+  const canvas = document.getElementById('interactive-mesh-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  
+  let width = canvas.width = canvas.offsetWidth;
+  let height = canvas.height = canvas.offsetHeight;
+  
+  const particles = [];
+  const particleCount = 45;
+  const connectionDistance = 90;
+  
+  let mouse = { x: null, y: null, active: false };
+  
+  // Handle Resize
+  window.addEventListener('resize', () => {
+    width = canvas.width = canvas.offsetWidth;
+    height = canvas.height = canvas.offsetHeight;
+  });
+  
+  // Track Mouse
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+  });
+  
+  canvas.addEventListener('mouseleave', () => {
+    mouse.x = null;
+    mouse.y = null;
+    mouse.active = false;
+  });
+  
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      // Start vertical layout biased in waves
+      this.y = (Math.random() * (height * 0.6)) + (height * 0.2);
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.radius = Math.random() * 2 + 1.5;
+      
+      // Node colors representing gold/teal
+      this.color = Math.random() > 0.4 
+        ? 'rgba(13, 245, 227, 0.4)'  // Tech Teal
+        : 'rgba(244, 197, 66, 0.35)'; // Sovereign Gold
+    }
+    
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      
+      // Keep inside bounds
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+      
+      // Sine wave coastal friction effect
+      this.y += Math.sin(this.x * 0.005) * 0.05;
+    }
+    
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+  
+  // Initialize particles
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+  
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // Draw abstract shoreline grid mapping (subtle background line)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.01)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < width; i += 40) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, height);
+      ctx.stroke();
+    }
+    
+    // Update and draw nodes
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    
+    // Draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        if (dist < connectionDistance) {
+          const alpha = (1 - (dist / connectionDistance)) * 0.15;
+          ctx.strokeStyle = `rgba(13, 245, 227, ${alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    
+    // Dynamic mouse interactive aura
+    if (mouse.active && mouse.x !== null) {
+      particles.forEach(p => {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(244, 197, 66, ${(1 - dist/120) * 0.12})`;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+          
+          // Pull closer slightly
+          p.x -= dx * 0.005;
+          p.y -= dy * 0.005;
+        }
+      });
+    }
+    
+    requestAnimationFrame(animate);
+  }
+  
+  animate();
+}
+
+/* ==========================================================================
+   4. INTERACTIVE AI SANDBOX DECODER
+   ========================================================================== */
+function initAISandbox() {
+  const triggerBtn = document.getElementById('sandbox-action-trigger');
+  const sourceDoc = document.getElementById('sandbox-source-document');
+  const resultsOutput = document.getElementById('sandbox-parsed-results');
+  const statusText = document.getElementById('sandbox-status-text');
+  
+  if (!triggerBtn || !sourceDoc || !resultsOutput) return;
+  
+  let state = 'idle'; // idle, running, completed
+  
+  const consoleLogs = [
+    '<span class="decoding-log" style="color: var(--color-gray-dark)">[SYSTEM] Initializing Oxford AI Parser context...</span>',
+    '<span class="decoding-log" style="color: var(--color-deeptech-teal)">[SYSTEM] Connected to Solent AI Sovereign Grid.</span>',
+    '<span class="decoding-log">[AI] Parsing government RFP structural constraints...</span>',
+    '<span class="decoding-log">[AI] Match found: Ryde neighbourhood Board funding criteria.</span>',
+    '<span class="decoding-log">[AI] Executing rubric scoring translation matching Section 4b...</span>',
+    '<span class="decoding-log" style="color: var(--color-sovereign-gold)">[AI] Aligning parameters... footfall algorithms optimized!</span>'
+  ];
+  
+  const parsedResponseHTML = `
+    <div class="active-compliance-results" style="font-family: monospace; font-size: 0.85rem; width: 100%;">
+      <span style="color: var(--color-sovereign-gold); font-weight: bold; display: block; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(244, 197, 66, 0.15); padding-bottom: 0.35rem;">🛡️ COMPLIANCE BUSINESS MODEL ENVELOPE</span>
+      <span class="highlight-line" style="display: block; margin-bottom: 0.5rem;">[MATCH] SECTION 4b: Pride in Place Spending Targets</span>
+      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>1. High-Street Footfall Multiplier:</strong> Project footfall YoY projections set to +8.5% targeting local Ryde trade margins. Validated by AI neural node tracking.</p>
+      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>2. Carbon Reduction Parameters:</strong> Compliance case utilizes Ryde architectural solar offsets matching structural allowance standards.</p>
+      <p style="color: var(--color-white); margin-bottom: 0.5rem;"><strong>3. Grant Application Language:</strong> Application formatted directly using state-subsidy auditing protocols. Zero mainland agency friction.</p>
+      <span style="color: var(--color-deeptech-teal); font-weight: bold; display: block; margin-top: 0.75rem;">✔ COMPLIANCE SCORE: 98/100 (APPROVED)</span>
+    </div>
+  `;
+  
+  triggerBtn.addEventListener('click', () => {
+    if (state === 'running') return;
+    
+    if (state === 'completed') {
+      // Reset
+      resultsOutput.innerHTML = `
+        <span class="icon" style="font-size: 2rem; margin-bottom: 1rem; color: var(--color-gray-dark);">⚡</span>
+        <p style="color: var(--color-gray-med); font-size: 0.85rem;">Click "Decode Document" below to see how our AI translates raw local authority guidelines into compliant bulletproof code.</p>
+      `;
+      resultsOutput.classList.remove('active');
+      statusText.textContent = "LLM Grant Auditor V3";
+      triggerBtn.innerHTML = 'Decode Document <span class="btn-icon">⚡</span>';
+      triggerBtn.classList.remove('disabled');
+      state = 'idle';
+      return;
+    }
+    
+    // Start Running Animation
+    state = 'running';
+    triggerBtn.textContent = 'Hacking Bureaucracy...';
+    triggerBtn.classList.add('disabled');
+    statusText.textContent = "AUDITING LIVE DECODING IN PROGRESS";
+    
+    resultsOutput.innerHTML = '';
+    resultsOutput.classList.add('active');
+    
+    let logIndex = 0;
+    
+    function printLog() {
+      if (logIndex < consoleLogs.length) {
+        resultsOutput.innerHTML += consoleLogs[logIndex];
+        resultsOutput.scrollTop = resultsOutput.scrollHeight;
+        logIndex++;
+        setTimeout(printLog, 450);
+      } else {
+        // Output final result
+        setTimeout(() => {
+          resultsOutput.innerHTML = parsedResponseHTML;
+          statusText.textContent = "RFP DECODED SUCCESSFULLY (98% AUDITOR COMPLIANCE)";
+          triggerBtn.innerHTML = 'Reset Playground 🔄';
+          triggerBtn.classList.remove('disabled');
+          state = 'completed';
+        }, 600);
+      }
+    }
+    
+    printLog();
+  });
+}
+
+/* ==========================================================================
+   5. PREMIUM MULTI-STEP SCHEDULER MODAL
+   ========================================================================== */
+function initSchedulerModal() {
+  const modalOverlay = document.getElementById('scheduler-modal-overlay');
+  const modalClose = document.getElementById('scheduler-modal-close');
+  const triggers = document.querySelectorAll('.modal-trigger');
+  
+  const stepElements = document.querySelectorAll('.modal-step');
+  const prevBtn = document.getElementById('modal-action-prev');
+  const nextBtn = document.getElementById('modal-action-next');
+  const progressBar = document.getElementById('modal-progressbar-indicator');
+  const optionCards = document.querySelectorAll('.option-card');
+  
+  // Form fields for validation
+  const bookingDateInput = document.getElementById('booking-date');
+  const bookingTimeSelect = document.getElementById('booking-time');
+  const businessNameInput = document.getElementById('business-name');
+  const clientNameInput = document.getElementById('client-name');
+  const clientEmailInput = document.getElementById('client-email');
+  
+  let currentStep = 1;
+  let totalSteps = 3; // Excluding the success state
+  let selectedGoal = '';
+  
+  // Set default minimum date to today
+  if (bookingDateInput) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    bookingDateInput.min = `${yyyy}-${mm}-${dd}`;
+  }
+
+  // Open Modal
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      resetModal();
+    });
+  });
+
+  // Close Modal
+  modalClose.addEventListener('click', () => {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  });
+
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  // Select Choice Option Cards (Step 1)
+  optionCards.forEach(card => {
+    card.addEventListener('click', () => {
+      optionCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedGoal = card.getAttribute('data-value');
+      validateCurrentStep();
+    });
+  });
+
+  // Listen to step 2/3 inputs for live validation
+  [bookingDateInput, bookingTimeSelect, businessNameInput, clientNameInput, clientEmailInput].forEach(input => {
+    if (input) {
+      input.addEventListener('input', validateCurrentStep);
+    }
+  });
+
+  // Navigate Modal Buttons
+  prevBtn.addEventListener('click', () => {
+    if (currentStep > 1) {
+      goToStep(currentStep - 1);
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentStep < totalSteps) {
+      goToStep(currentStep + 1);
+    } else {
+      // Handle Submission trigger
+      submitForm();
+    }
+  });
+
+  function goToStep(step) {
+    stepElements.forEach(el => el.classList.remove('active'));
+    
+    // Hide footer if success step
+    if (step === 'success') {
+      document.getElementById('modal-step-success').classList.add('active');
+      document.getElementById('scheduler-modal-footer').style.display = 'none';
+      progressBar.style.width = '100%';
+      return;
+    }
+
+    currentStep = step;
+    document.getElementById(`modal-step-${step}`).classList.add('active');
+    
+    // Update footer buttons visibility & text
+    prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
+    
+    if (step === totalSteps) {
+      nextBtn.textContent = 'Authorize Call 🛡️';
+    } else {
+      nextBtn.textContent = 'Continue';
+    }
+    
+    // Update progress bar width
+    progressBar.style.width = `${(step / totalSteps) * 100}%`;
+    
+    validateCurrentStep();
+  }
+
+  function validateCurrentStep() {
+    let isValid = false;
+    
+    if (currentStep === 1) {
+      isValid = selectedGoal !== '';
+    } else if (currentStep === 2) {
+      isValid = bookingDateInput.value !== '' && 
+                bookingTimeSelect.value !== '' && 
+                businessNameInput.value.trim() !== '';
+    } else if (currentStep === 3) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      isValid = clientNameInput.value.trim() !== '' && 
+                emailRegex.test(clientEmailInput.value);
+    }
+    
+    nextBtn.disabled = !isValid;
+  }
+
+  function submitForm() {
+    // Generate personalized success details
+    const chosenGoalText = document.querySelector(`.option-card[data-value="${selectedGoal}"] .option-text`).textContent;
+    const businessName = businessNameInput.value;
+    const clientName = clientNameInput.value;
+    const bookingDate = new Date(bookingDateInput.value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const bookingTime = bookingTimeSelect.value;
+    
+    const successMsg = document.getElementById('success-message-text');
+    successMsg.innerHTML = `
+      Hi <strong>${clientName}</strong>. Your strategic assessment for <strong>${businessName}</strong> targeting <strong>"${chosenGoalText}"</strong> is secure.<br><br>
+      Your consultation is provisionally scheduled for <strong>${bookingDate} at ${bookingTime}</strong>.<br><br>
+      Our local Oxford-certified AI node will analyze your high-street compliance targets in preparation. Let's keep the money on our shores.
+    `;
+    
+    goToStep('success');
+  }
+
+  function resetModal() {
+    currentStep = 1;
+    selectedGoal = '';
+    
+    optionCards.forEach(c => c.classList.remove('selected'));
+    if (bookingDateInput) bookingDateInput.value = '';
+    if (bookingTimeSelect) bookingTimeSelect.value = '';
+    if (businessNameInput) businessNameInput.value = '';
+    if (clientNameInput) clientNameInput.value = '';
+    if (clientEmailInput) clientEmailInput.value = '';
+    const notesInput = document.getElementById('project-notes');
+    if (notesInput) notesInput.value = '';
+    
+    document.getElementById('scheduler-modal-footer').style.display = 'flex';
+    goToStep(1);
+  }
+}
+
+/* ==========================================================================
+   6. SOLENT WIDGET - SOVEREIGN ROOTS LOCAL WIDGET
+   ========================================================================== */
+function initSolentWidget() {
+  const greetingEl = document.getElementById('solent-live-greeting');
+  const tideEl = document.getElementById('solent-live-tide');
+  const ferryEl = document.getElementById('solent-live-ferry');
+  
+  if (!greetingEl) return;
+  
+  // Dynamic Isle of Wight time of day greeting
+  const hour = new Date().getHours();
+  let greeting = '';
+  
+  if (hour >= 5 && hour < 12) {
+    greeting = 'Good Morning, Operator';
+  } else if (hour >= 12 && hour < 17) {
+    greeting = 'Good Afternoon, Operator';
+  } else if (hour >= 17 && hour < 22) {
+    greeting = 'Good Evening, Operator';
+  } else {
+    greeting = 'Surviving the Winter Season';
+  }
+  
+  greetingEl.textContent = `${greeting} ⚓`;
+  
+  // Real-time Solent high street tide simulator (looks live and authentic)
+  function updateTideHeight() {
+    const now = new Date();
+    // Simulate natural tidal height cycling over a 12 hour period using sine waves
+    const decimalHour = now.getHours() + now.getMinutes() / 60;
+    const tideFactor = Math.sin((decimalHour * Math.PI) / 6);
+    const height = (2.2 + tideFactor * 1.5).toFixed(2);
+    const flowDirection = Math.cos((decimalHour * Math.PI) / 6) >= 0 ? 'FLOODING' : 'EBBING';
+    
+    tideEl.textContent = `+${height}m (${flowDirection})`;
+  }
+  
+  updateTideHeight();
+  setInterval(updateTideHeight, 60000); // Update every minute
+  
+  // Simulate active Wightlink/Red Funnel statuses randomly for Island feel
+  const ferryStatusOptions = [
+    'ON TIME (NO DELAYS) ✅',
+    'ON TIME (SEA FOG CAUTION) 💨',
+    'RUNNING STABLE (EXCELLENT SOLENT SEA STATE) 🌊'
+  ];
+  
+  ferryEl.textContent = ferryStatusOptions[Math.floor(Math.random() * ferryStatusOptions.length)];
+}
+
+/* ==========================================================================
+   7. MOBILE NAVIGATION MENU
+   ========================================================================== */
+function initMobileMenu() {
+  const toggle = document.getElementById('mobile-nav-toggle');
+  const menu = document.getElementById('navbar-menu-links');
+  
+  if (!toggle || !menu) return;
+  
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('active');
+    toggle.classList.toggle('active');
+  });
+  
+  // Close menu when clicking link
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('active');
+      toggle.classList.remove('active');
+    });
+  });
+}
