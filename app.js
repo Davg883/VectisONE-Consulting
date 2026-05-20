@@ -126,7 +126,7 @@ function initHeroCanvas() {
     }
   }
   
-  // Initialize particles
+  // Initialise particles
   for (let i = 0; i < particleCount; i++) {
     particles.push(new Particle());
   }
@@ -211,12 +211,12 @@ function initAISandbox() {
   let state = 'idle'; // idle, running, completed
   
   const consoleLogs = [
-    '<span class="decoding-log" style="color: var(--color-gray-dark)">[SYSTEM] Initializing Oxford AI Parser context...</span>',
+    '<span class="decoding-log" style="color: var(--color-gray-dark)">[SYSTEM] Initialising Oxford AI Parser context...</span>',
     '<span class="decoding-log" style="color: var(--color-deeptech-teal)">[SYSTEM] Connected to Solent AI Sovereign Grid.</span>',
     '<span class="decoding-log">[AI] Parsing government RFP structural constraints...</span>',
     '<span class="decoding-log">[AI] Match found: Ryde neighbourhood Board funding criteria.</span>',
     '<span class="decoding-log">[AI] Executing rubric scoring translation matching Section 4b...</span>',
-    '<span class="decoding-log" style="color: var(--color-sovereign-gold)">[AI] Aligning parameters... footfall algorithms optimized!</span>'
+    '<span class="decoding-log" style="color: var(--color-sovereign-gold)">[AI] Aligning parameters... footfall algorithms optimised!</span>'
   ];
   
   const parsedResponseHTML = `
@@ -224,7 +224,7 @@ function initAISandbox() {
       <span style="color: var(--color-sovereign-gold); font-weight: bold; display: block; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(244, 197, 66, 0.15); padding-bottom: 0.35rem;">🛡️ COMPLIANCE BUSINESS MODEL ENVELOPE</span>
       <span class="highlight-line" style="display: block; margin-bottom: 0.5rem;">[MATCH] SECTION 4b: Pride in Place Spending Targets</span>
       <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>1. High-Street Footfall Multiplier:</strong> Project footfall YoY projections set to +8.5% targeting local Ryde trade margins. Validated by AI neural node tracking.</p>
-      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>2. Carbon Reduction Parameters:</strong> Compliance case utilizes Ryde architectural solar offsets matching structural allowance standards.</p>
+      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>2. Carbon Reduction Parameters:</strong> Compliance case utilises Ryde architectural solar offsets matching structural allowance standards.</p>
       <p style="color: var(--color-white); margin-bottom: 0.5rem;"><strong>3. Grant Application Language:</strong> Application formatted directly using state-subsidy auditing protocols. Zero mainland agency friction.</p>
       <span style="color: var(--color-deeptech-teal); font-weight: bold; display: block; margin-top: 0.75rem;">✔ COMPLIANCE SCORE: 98/100 (APPROVED)</span>
     </div>
@@ -388,7 +388,7 @@ function initSchedulerModal() {
     prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
     
     if (step === totalSteps) {
-      nextBtn.textContent = 'Authorize Call 🛡️';
+      nextBtn.textContent = 'Authorise Call 🛡️';
     } else {
       nextBtn.textContent = 'Continue';
     }
@@ -429,7 +429,7 @@ function initSchedulerModal() {
     successMsg.innerHTML = `
       Hi <strong>${clientName}</strong>. Your strategic assessment for <strong>${businessName}</strong> targeting <strong>"${chosenGoalText}"</strong> is secure.<br><br>
       Your consultation is provisionally scheduled for <strong>${bookingDate} at ${bookingTime}</strong>.<br><br>
-      Our local Oxford-certified AI node will analyze your high-street compliance targets in preparation. Let's keep the money on our shores.
+      Our local Oxford-certified AI node will analyse your high-street compliance targets in preparation. Let's keep the money on our shores.
     `;
     
     goToStep('success');
