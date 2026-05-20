@@ -1520,3 +1520,307 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   8. THE GOOD AI CHARTER (COMMAND CENTER LAYOUT)
+   ========================================================================== */
+.charter-section {
+  padding: 8rem 0;
+  background: linear-gradient(180deg, var(--bg-main) 0%, hsl(222, 47%, 2%) 100%);
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.charter-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(244, 197, 66, 0.02) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.charter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.charter-card {
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--border-glass);
+}
+
+.charter-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(244, 197, 66, 0.03) 0%, transparent 100%);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  pointer-events: none;
+}
+
+.charter-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(244, 197, 66, 0.4);
+  box-shadow: var(--shadow-gold);
+}
+
+.charter-card:hover::before {
+  opacity: 1;
+}
+
+.charter-number {
+  font-family: var(--font-heading);
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--color-sovereign-gold);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  opacity: 0.35;
+  transition: var(--transition-smooth);
+}
+
+.charter-card:hover .charter-number {
+  opacity: 1;
+  transform: scale(1.05);
+  text-shadow: 0 0 15px rgba(244, 197, 66, 0.3);
+}
+
+.charter-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.charter-desc {
+  font-size: 0.925rem;
+  color: var(--color-gray-med);
+  line-height: 1.5;
+  margin-bottom: 0;
+  transition: var(--transition-smooth);
+}
+
+.charter-explain {
+  font-size: 0.85rem;
+  color: var(--color-deeptech-teal);
+  border-left: 2px solid var(--color-deeptech-teal);
+  padding-left: 0.75rem;
+  margin-top: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  line-height: 1.4;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.charter-card:hover .charter-explain {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   9. BINARY COMPARISON TABLE ("NOT THE AI PEOPLE FEAR")
+   ========================================================================== */
+.comparison-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 4rem;
+  width: 100%;
+}
+
+.comparison-header-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr;
+  gap: 2rem;
+  padding: 0 1rem;
+}
+
+.comparison-header-cell {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-gray-dark);
+}
+
+.comparison-header-cell.fear-header {
+  color: hsl(0, 85%, 65%);
+}
+
+.comparison-header-cell.hope-header {
+  color: var(--color-deeptech-teal);
+  text-shadow: 0 0 10px rgba(13, 245, 227, 0.2);
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.comp-label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--color-sovereign-gold);
+  display: flex;
+  align-items: center;
+  padding-left: 1rem;
+}
+
+.comp-val-fear {
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.08);
+  background: rgba(239, 68, 68, 0.015);
+  color: var(--color-gray-light);
+  border-left: 3px solid rgba(239, 68, 68, 0.35);
+  transition: var(--transition-smooth);
+}
+
+.comp-val-fear:hover {
+  background: rgba(239, 68, 68, 0.03);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.comp-val-fear strong {
+  color: hsl(0, 85%, 85%);
+  font-weight: 500;
+}
+
+.comp-val-hope {
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(13, 245, 227, 0.08);
+  background: rgba(13, 245, 227, 0.015);
+  color: var(--color-white);
+  border-left: 3px solid var(--color-deeptech-teal);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 20px rgba(13, 245, 227, 0.01);
+}
+
+.comp-val-hope:hover {
+  background: rgba(13, 245, 227, 0.035);
+  border-color: rgba(13, 245, 227, 0.25);
+  box-shadow: var(--shadow-teal);
+}
+
+.comp-val-hope strong {
+  color: var(--color-deeptech-teal);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   10. MODAL TERMINAL OUTPUT & SOVEREIGN SCORE
+   ========================================================================== */
+.success-terminal {
+  background: rgba(5, 8, 15, 0.95);
+  border: 1px solid rgba(13, 245, 227, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-align: left;
+  box-shadow: var(--shadow-teal);
+  margin-top: 1.5rem;
+  color: var(--color-gray-light);
+  line-height: 1.5;
+  width: 100%;
+}
+
+.success-terminal-header {
+  color: var(--color-deeptech-teal);
+  font-weight: bold;
+  border-bottom: 1px solid rgba(13, 245, 227, 0.15);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.success-terminal-line {
+  margin-bottom: 0.35rem;
+  font-size: 0.825rem;
+}
+
+.success-terminal-highlight {
+  color: var(--color-sovereign-gold);
+  font-weight: bold;
+}
+
+.success-terminal-teal {
+  color: var(--color-deeptech-teal);
+  font-weight: bold;
+}
+
+.success-terminal-green {
+  color: hsl(120, 80%, 50%);
+  font-weight: bold;
+}
+
+/* Responsive Overrides for new elements */
+@media (max-width: 1024px) {
+  .charter-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .charter-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .charter-card {
+    padding: 2rem;
+  }
+  
+  .comparison-header-row {
+    display: none; /* Hide headings on mobile, row titles will lead */
+  }
+  
+  .comparison-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .comp-label {
+    padding-left: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+  
+  .comp-val-fear {
+    padding: 1.25rem;
+  }
+  
+  .comp-val-hope {
+    padding: 1.25rem;
+  }
+}
+

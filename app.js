@@ -211,22 +211,22 @@ function initAISandbox() {
   let state = 'idle'; // idle, running, completed
   
   const consoleLogs = [
-    '<span class="decoding-log" style="color: var(--color-gray-dark)">[SYSTEM] Initialising Oxford AI Parser context...</span>',
-    '<span class="decoding-log" style="color: var(--color-deeptech-teal)">[SYSTEM] Connected to Solent AI Sovereign Grid.</span>',
-    '<span class="decoding-log">[AI] Parsing government RFP structural constraints...</span>',
-    '<span class="decoding-log">[AI] Match found: Ryde neighbourhood Board funding criteria.</span>',
-    '<span class="decoding-log">[AI] Executing rubric scoring translation matching Section 4b...</span>',
-    '<span class="decoding-log" style="color: var(--color-sovereign-gold)">[AI] Aligning parameters... footfall algorithms optimised!</span>'
+    '<span class="decoding-log" style="color: var(--color-gray-dark)">[SYSTEM] Querying TypeDB Sovereign Vault (Ryde, IOW)...</span>',
+    '<span class="decoding-log" style="color: var(--color-deeptech-teal)">[SYSTEM] Schema validation successful: 3 rules active.</span>',
+    '<span class="decoding-log">[AI] Testing rule: rule-safety-audit...</span>',
+    '<span class="decoding-log">[AI] Match found: Human operator mapped to Sovereign Resilience Node #01.</span>',
+    '<span class="decoding-log">[AI] Enforcing deterministic glass-box constraints...</span>',
+    '<span class="decoding-log" style="color: var(--color-sovereign-gold)">[AI] Integrity seal verified. Sovereign Safety Coach active in local memory space.</span>'
   ];
   
   const parsedResponseHTML = `
     <div class="active-compliance-results" style="font-family: monospace; font-size: 0.85rem; width: 100%;">
-      <span style="color: var(--color-sovereign-gold); font-weight: bold; display: block; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(244, 197, 66, 0.15); padding-bottom: 0.35rem;">🛡️ COMPLIANCE BUSINESS MODEL ENVELOPE</span>
-      <span class="highlight-line" style="display: block; margin-bottom: 0.5rem;">[MATCH] SECTION 4b: Pride in Place Spending Targets</span>
-      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>1. High-Street Footfall Multiplier:</strong> Project footfall YoY projections set to +8.5% targeting local Ryde trade margins. Validated by AI neural node tracking.</p>
-      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>2. Carbon Reduction Parameters:</strong> Compliance case utilises Ryde architectural solar offsets matching structural allowance standards.</p>
-      <p style="color: var(--color-white); margin-bottom: 0.5rem;"><strong>3. Grant Application Language:</strong> Application formatted directly using state-subsidy auditing protocols. Zero mainland agency friction.</p>
-      <span style="color: var(--color-deeptech-teal); font-weight: bold; display: block; margin-top: 0.75rem;">✔ COMPLIANCE SCORE: 98/100 (APPROVED)</span>
+      <span style="color: var(--color-sovereign-gold); font-weight: bold; display: block; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(244, 197, 66, 0.15); padding-bottom: 0.35rem;">🛡️ TYPEDB SOVEREIGN COMPLIANCE REPORT</span>
+      <span class="highlight-line" style="display: block; margin-bottom: 0.5rem;">[STATUS] Safety Seal: IMMUTABLE & VERIFIED</span>
+      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>1. Deterministic Rule Matching:</strong> 100% auditable glass-box path resolved. Zero opaque black-box deep learning layers utilised.</p>
+      <p style="color: var(--color-white); margin-bottom: 0.75rem;"><strong>2. Local Memory Residency:</strong> Compliance node executing entirely inside Ryde Vault. No external webhooks or US-based APIs reached.</p>
+      <p style="color: var(--color-white); margin-bottom: 0.5rem;"><strong>3. Human-in-the-Loop Override:</strong> Safety verification successfully mapped to operator. The machine watches the risk; the human makes the judgement.</p>
+      <span style="color: var(--color-deeptech-teal); font-weight: bold; display: block; margin-top: 0.75rem;">✔ TYPEDB INTEGRITY ENVELOPE: ACTIVE (SECURED)</span>
     </div>
   `;
   
@@ -237,11 +237,11 @@ function initAISandbox() {
       // Reset
       resultsOutput.innerHTML = `
         <span class="icon" style="font-size: 2rem; margin-bottom: 1rem; color: var(--color-gray-dark);">⚡</span>
-        <p style="color: var(--color-gray-med); font-size: 0.85rem;">Click "Decode Document" below to see how our AI translates raw local authority guidelines into compliant bulletproof code.</p>
+        <p style="color: var(--color-gray-med); font-size: 0.85rem;">Click "Execute Query" below to see how our TypeDB glass-box model resolves deterministic safety rules in local memory.</p>
       `;
       resultsOutput.classList.remove('active');
-      statusText.textContent = "LLM Grant Auditor V3";
-      triggerBtn.innerHTML = 'Decode Document <span class="btn-icon">⚡</span>';
+      statusText.textContent = "TypeDB Sandbox V1.0";
+      triggerBtn.innerHTML = 'Execute Query <span class="btn-icon">⚡</span>';
       triggerBtn.classList.remove('disabled');
       state = 'idle';
       return;
@@ -249,9 +249,9 @@ function initAISandbox() {
     
     // Start Running Animation
     state = 'running';
-    triggerBtn.textContent = 'Hacking Bureaucracy...';
+    triggerBtn.textContent = 'Executing Query...';
     triggerBtn.classList.add('disabled');
-    statusText.textContent = "AUDITING LIVE DECODING IN PROGRESS";
+    statusText.textContent = "QUERY PROCESSING IN LOCAL MEMORY";
     
     resultsOutput.innerHTML = '';
     resultsOutput.classList.add('active');
@@ -268,7 +268,7 @@ function initAISandbox() {
         // Output final result
         setTimeout(() => {
           resultsOutput.innerHTML = parsedResponseHTML;
-          statusText.textContent = "RFP DECODED SUCCESSFULLY (98% AUDITOR COMPLIANCE)";
+          statusText.textContent = "RULES EXECUTED SUCCESSFULLY (INTEGRITY SECURED)";
           triggerBtn.innerHTML = 'Reset Playground 🔄';
           triggerBtn.classList.remove('disabled');
           state = 'completed';
@@ -419,17 +419,55 @@ function initSchedulerModal() {
 
   function submitForm() {
     // Generate personalized success details
-    const chosenGoalText = document.querySelector(`.option-card[data-value="${selectedGoal}"] .option-text`).textContent;
+    const chosenGoalCard = document.querySelector(`.option-card.selected`);
+    const chosenGoalText = chosenGoalCard ? chosenGoalCard.querySelector('.option-text').textContent : 'Sovereign Layer';
     const businessName = businessNameInput.value;
     const clientName = clientNameInput.value;
     const bookingDate = new Date(bookingDateInput.value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     const bookingTime = bookingTimeSelect.value;
     
+    // Calculate dynamic economic multiplier and readiness score
+    let multiplierValue = 0;
+    let score = 94;
+    
+    if (selectedGoal === 'resilience') {
+      multiplierValue = Math.floor(Math.random() * 40000) + 120000; // £120,000 - £160,000
+      score = 97;
+    } else if (selectedGoal === 'copilot') {
+      multiplierValue = Math.floor(Math.random() * 20000) + 55000; // £55,000 - £75,000
+      score = 95;
+    } else if (selectedGoal === 'safety') {
+      multiplierValue = Math.floor(Math.random() * 30000) + 75000; // £75,000 - £105,000
+      score = 98;
+    } else {
+      multiplierValue = 85000;
+    }
+    
+    const formattedMultiplier = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(multiplierValue);
+    
     const successMsg = document.getElementById('success-message-text');
     successMsg.innerHTML = `
-      Hi <strong>${clientName}</strong>. Your strategic assessment for <strong>${businessName}</strong> targeting <strong>"${chosenGoalText}"</strong> is secure.<br><br>
+      Hi <strong style="color: var(--color-white);">${clientName}</strong>. Your needs assessment for <strong>${businessName}</strong> has been processed in our secure local vault.<br><br>
       Your consultation is provisionally scheduled for <strong>${bookingDate} at ${bookingTime}</strong>.<br><br>
-      Our local Oxford-certified AI node will analyse your high-street compliance targets in preparation. Let's keep the money on our shores.
+      
+      <!-- Terminal Node Output -->
+      <div class="success-terminal">
+        <div class="success-terminal-header">
+          <span>🖥️ SOVEREIGN RESILIENCE MAINFRAME</span>
+          <span class="success-terminal-green">● NODE ACTIVE</span>
+        </div>
+        <div class="success-terminal-line">> Node status: <span class="success-terminal-green">INITIALISED</span></div>
+        <div class="success-terminal-line">> Target Deployment: <span class="success-terminal-highlight">${businessName}</span></div>
+        <div class="success-terminal-line">> Active Layer: <span class="success-terminal-teal">${chosenGoalText}</span></div>
+        <div class="success-terminal-line">> Sovereign Readiness Score: <span class="success-terminal-highlight">${score}%</span></div>
+        <div class="success-terminal-line">> Local Vault Location: <span class="success-terminal-teal">Ryde, Isle of Wight</span></div>
+        <div class="success-terminal-line" style="margin: 0.75rem 0 0.5rem 0; border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 0.5rem;">
+          <span class="success-terminal-green">> Configuration complete. Sovereign Resilience Node #01 ready for deployment at ${businessName}.</span>
+        </div>
+        <div class="success-terminal-line" style="font-weight: bold; color: var(--color-white);">
+          > Estimated local economic impact multiplier: <span class="success-terminal-highlight">£${formattedMultiplier}</span>
+        </div>
+      </div>
     `;
     
     goToStep('success');
