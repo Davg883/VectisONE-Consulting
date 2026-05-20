@@ -418,7 +418,7 @@ function initSchedulerModal() {
   }
 
   function submitForm() {
-    // Generate personalized success details
+    // Generate personalised success details
     const chosenGoalCard = document.querySelector(`.option-card.selected`);
     const chosenGoalText = chosenGoalCard ? chosenGoalCard.querySelector('.option-text').textContent : 'Sovereign Layer';
     const businessName = businessNameInput.value;
